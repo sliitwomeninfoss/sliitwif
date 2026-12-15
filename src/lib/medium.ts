@@ -12,7 +12,7 @@ export interface MediumPost {
 }
 
 const MEDIUM_FEED_URL = "https://medium.com/feed/sliitwif";
-export const FALLBACK_IMAGE = "/assets/logo-light.png";
+export const FALLBACK_IMAGE = "/assets/logo.png";
 
 const decodeEntities = (text: string) =>
   text
