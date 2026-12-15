@@ -61,9 +61,6 @@ export default function BlogJournal({ posts }: { posts: MediumPost[] }) {
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       priority={index < 3}
                     />
-                    <span className="absolute text-5xl font-black opacity-20 italic select-none z-10">
-                      WIF
-                    </span>
                   </div>
                 ) : (
                   <Image 

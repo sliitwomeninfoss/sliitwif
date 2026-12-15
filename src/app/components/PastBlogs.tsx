@@ -94,9 +94,6 @@ export default function BlogPreviewSection({ posts }: { posts: MediumPost[] }) {
                         className="object-contain p-8 opacity-40"
                         sizes="(max-width: 768px) 75vw, 350px"
                       />
-                      <span className="absolute text-5xl font-black opacity-20 italic z-10">
-                        WIF
-                      </span>
                     </div>
                   ) : (
                     <Image
