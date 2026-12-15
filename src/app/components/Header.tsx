@@ -73,7 +73,7 @@ export default function Header() {
             className="relative"
           >
             <Image
-              src="/assets/logo.png"
+              src="/assets/logo-light.png"
               alt="SLIIT WIF Logo"
               width={65}
               height={65}
