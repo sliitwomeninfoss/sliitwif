@@ -6,6 +6,13 @@
     "__Comment_2": "Add all events in sorted order.(Add new events at the beginning of an array.)",
     "Events": [
         {
+            "title": "The Hidden Cost of AI: What Happens Behind Every Prompt?",
+            "image": "/assets/events/Hidden Cost of AI.jpeg",
+            "description": "IT Undergraduate D.B. Sehansa Dewlini explores the hidden costs of AI and what happens behind the scenes of every prompt.",
+            "date": "10th December 2026",
+            "speaker": "D.B. Sehansa Dewlini"
+        },
+        {
             "title": "UI/UX Design Bootcamp",
             "image": "/assets/events/UI UX Design Bootcamp.jpeg",
             "description": "Lead UX Designer at IFS, Sanduni Kariyawasam, led a hands-on bootcamp on UI/UX design fundamentals.",
