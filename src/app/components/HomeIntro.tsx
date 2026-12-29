@@ -8,12 +8,13 @@ import PastEventsSection from "./PastEventsSection";
 import WEBINARSection from "./PastWebinars";
 import BLOGSSection from "./PastBlogs";
 import Link from 'next/link';
+import type { MediumPost } from '@/lib/medium';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function WomenInFOSS() {
+export default function WomenInFOSS({ blogPosts }: { blogPosts: MediumPost[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const upperTextRef = useRef<HTMLDivElement>(null);
@@ -162,7 +163,7 @@ export default function WomenInFOSS() {
                 <h2 className="text-5xl md:text-7xl lg:text-[clamp(4rem,8vw,9rem)] font-black leading-[0.85] tracking-tighter uppercase italic">
                   Beyond the <br/>
                   <span className="text-purple-400 not-italic">Community</span><br/>
-                  <span className="text-white/20">Is the</span> <span className="text-purple-400">Code</span>
+                  <span className="text-white">Is the</span> <span className="text-purple-400">Code</span>
                 </h2>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {['Est. 2018', 'Open Source', 'Empowerment'].map((tag) => (
@@ -330,7 +331,7 @@ export default function WomenInFOSS() {
 
       <PastEventsSection />
       <WEBINARSection />
-      <BLOGSSection />
+      <BLOGSSection posts={blogPosts} />
 
       <style jsx>{`
         .stroke-text-white { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.8); }
