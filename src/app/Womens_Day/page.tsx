@@ -555,7 +555,7 @@ export default function ImpactXPage() {
 
                 <span className="inline-flex items-center gap-1.5 text-white/80">
                   <Calendar size={15} className="text-purple-400" />
-                  June 2026
+                  March 2026
                 </span>
               </div>
             </div>
