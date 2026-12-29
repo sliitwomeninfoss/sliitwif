@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import {
-  ShieldCheck,
+  ArrowLeft,
+  ChevronLeft,
   ChevronRight,
-  Fingerprint,
-  Activity,
   Lock,
+  X,
 } from "lucide-react";
-
-const DEADLINE = new Date("2026-03-21T23:59:00+05:30").getTime();
 
 type ImpactPoint = {
   title: string;
@@ -31,184 +31,230 @@ type Speaker = {
   status: "hidden" | "revealed";
 };
 
-export default function MediumCompetitionPage() {
-  const RULES = [
-    "AUTHENTICITY: MUST BE ORIGINAL WORK. NO PLAGIARISM.",
-    "AI POLICY: DO NOT USE AI TO WRITE YOUR SUBMISSION.",
-    "THEME: FOCUS ON WOMEN IN FOSS OR TECH EMPOWERMENT.",
-    "PLATFORM: MUST BE PUBLISHED ON MEDIUM.COM.",
-    "TAGGING: USE #SLIITWIF AND #WOMENINTECH TAGS.",
-    "ELIGIBILITY: OPEN TO UNDERGRADUATES OF SLIIT.",
-    "TIMELINE: ARTICLES MUST BE PUBLISHED ON OR AFTER 06TH MARCH 2026.",
-    "DEADLINE: SUBMISSIONS CLOSE ON 21ST MARCH 2026, 11:59 PM.",
-  ];
+interface GalleryPhoto {
+  id: number;
+  src: string;
+  alt: string;
+  wide?: boolean;
+  full?: boolean;
+  heightClass?: string;
+}
 
-  const TOPIC_CATEGORIES = [
-    {
-      title: "Artificial Intelligence and the Future of Work",
-      description:
-        "How AI tools are transforming industries, jobs, and the way we build software.",
-    },
-    {
-      title:
-        "The Rise of Cloud Computing: Building Scalable Applications in the Modern Era",
-      description:
-        "How cloud platforms enable modern software systems and startups to scale globally.",
-    },
-    {
-      title:
-        "Cybersecurity in the Digital Age: Protecting Systems in an AI-Driven World",
-      description:
-        "Emerging threats, security practices, and the importance of secure development.",
-    },
-    {
-      title: "How Open Source Is Shaping the Future of Technology Innovation",
-      description:
-        "The role of global open-source communities in building modern software.",
-    },
-    {
-      title: "The Next Generation of Technologies: AI, IoT, and Edge Computing",
-      description:
-        "How emerging technologies are transforming industries and digital ecosystems.",
-    },
-  ];
+const IMPACT_POINTS: ImpactPoint[] = [
+  {
+    title: "Hear from Experienced Women in tech",
+    description:
+      "Listen to inspiring stories and real career journeys shared by successful women in the tech industry.",
+  },
+  {
+    title: "Understand Industry Expectations",
+    description:
+      "Learn what companies actually expect from future engineers, developers, and innovators.",
+  },
+  {
+    title: "Bring Your Tech Questions",
+    description:
+      "An open environment where you can ask questions about careers, technology, and opportunities.",
+  },
+  {
+    title: "Connect with tech Professionals",
+    description:
+      "Build connections with mentors, engineers, and industry leaders in the tech ecosystem.",
+  },
+  {
+    title: "Find Your Direction in Tech",
+    description:
+      "Discover the tech paths that match your passion — from AI and cloud to open source and cybersecurity.",
+  },
+];
 
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-    expired: false,
-  });
+const SPONSORS: Sponsor[] = [
+  {
+    id: "sliit",
+    name: "SLIIT",
+    logo: "/assets/logo.png",
+    tier: "default",
+  },
+  {
+    id: "sp-1-platinum",
+    name: "Perituza Software Solutions - Platinum Partner",
+    logo: "/images/sponsors/perituza.png",
+    tier: "platinum",
+  },
+  {
+    id: "sp-2-golden",
+    name: "SoftSora(Pvt) Ltd - Golden Partner",
+    logo: "/images/sponsors/softsora.png",
+    tier: "golden",
+  },
+  {
+    id: "sp-3",
+    name: "Media Unit-FOC SLIIT",
+    logo: "/images/sponsors/media.png",
+    tier: "default",
+  },
+];
 
-  const IMPACT_POINTS: ImpactPoint[] = [
-    {
-      title: "Hear from Experienced Women in tech",
-      description:
-        "Listen to inspiring stories and real career journeys shared by successful women in the tech industry.",
-    },
-    {
-      title: "Understand Industry Expectations",
-      description:
-        "Learn what companies actually expect from future engineers, developers, and innovators.",
-    },
-    {
-      title: "Bring Your Tech Questions",
-      description:
-        "An open environment where you can ask questions about careers, technology, and opportunities.",
-    },
-    {
-      title: "Connect with tech Professionals",
-      description:
-        "Build connections with mentors, engineers, and industry leaders in the tech ecosystem.",
-    },
-    {
-      title: "Find Your Direction in Tech",
-      description:
-        "Discover the tech paths that match your passion — from AI and cloud to open source and cybersecurity.",
-    },
-  ];
+const SPEAKERS: Speaker[] = [
+  {
+    id: 1,
+    name: "Yuka La Tulippe",
+    role: "Co-CEO & General Manager of APAC operations at Perituza Software Solutions",
+    image: "/images/speakers/Yuka.jpeg",
+    status: "revealed",
+  },
+  {
+    id: 2,
+    name: "Dr.Kalpani Manathunga",
+    role: "Head of Department of Software Engineering at SLIIT",
+    image: "/images/speakers/Kalpani.png",
+    status: "revealed",
+  },
+  {
+    id: 3,
+    name: "Thilanka Abeywardena",
+    role: "Asia Cloud & AI integrated Marketing Lead - Migration & Modernization at Microsoft",
+    image: "/images/speakers/Thilanka.jpeg",
+    status: "revealed",
+  },
+  {
+    id: 4,
+    name: "Wyomi Ranasinghe",
+    role: "Head of Research & Innovation at Platned",
+    image: "/images/speakers/Wyomi.png",
+    status: "revealed",
+  },
+  {
+    id: 5,
+    name: "Anjalie Gamage",
+    role: "Senior Lecturer at Faculty of Computing at SLIIT",
+    image: "/images/speakers/Anjalie.png",
+    status: "revealed",
+  },
+  {
+    id: 6,
+    name: "Udara Thewarahannadige",
+    role: "Co-Founder, Cheif Operating Officer at STEM Link",
+    image: "/images/speakers/Udara.png",
+    status: "revealed",
+  },
+];
 
-  const SPONSORS: Sponsor[] = [
-    {
-      id: "sliit",
-      name: "SLIIT",
-      logo: "/assets/logo.png",
-      tier: "default",
-    },
-    {
-      id: "sp-1-platinum",
-      name: "Perituza Software Solutions - Platinum Partner",
-      logo: "/images/sponsors/perituza.png",
-      tier: "platinum",
-    },
-    {
-      id: "sp-2-golden",
-      name: "SoftSora(Pvt) Ltd - Golden Partner",
-      logo: "/images/sponsors/softsora.png",
-      tier: "golden",
-    },
-    {
-      id: "sp-3",
-      name: "Media Unit-FOC SLIIT",
-      logo: "/images/sponsors/media.png",
-      tier: "default",
-    },
-  ];
+const PHOTOS: GalleryPhoto[] = [
+  {
+    id: 1,
+    src: "/images/impactx/photo1.jpg",
+    alt: "ImpactX 2026 opening group photo on stage",
+    wide: true,
+    heightClass: "h-60 sm:h-72 md:h-80",
+  },
+  {
+    id: 2,
+    src: "/images/impactx/photo2.jpg",
+    alt: "ImpactX 3D logo and backdrop",
+    wide: false,
+    heightClass: "h-60 sm:h-72 md:h-80",
+  },
+  {
+    id: 3,
+    src: "/images/impactx/photo3.jpg",
+    alt: "ImpactX panel discussion with tech leaders",
+    wide: true,
+    heightClass: "h-48 sm:h-56 md:h-60",
+  },
+  {
+    id: 4,
+    src: "/images/impactx/photo4.jpg",
+    alt: "Keynote speaker addressing the audience",
+    wide: false,
+    heightClass: "h-48 sm:h-56 md:h-60",
+  },
+  {
+    id: 5,
+    src: "/images/impactx/photo5.jpg",
+    alt: "Audience and participants group photo in the auditorium",
+    wide: true,
+    full: true,
+    heightClass: "h-52 sm:h-64 md:h-72",
+  },
+  {
+    id: 6,
+    src: "/images/impactx/photo6.jpg",
+    alt: "Award presentation to participant",
+    wide: false,
+    heightClass: "h-56 sm:h-64 md:h-72",
+  },
+  {
+    id: 7,
+    src: "/images/impactx/photo7.jpg",
+    alt: "Thank You token display for Thilanka Abeywardena",
+    wide: false,
+    heightClass: "h-56 sm:h-64 md:h-72",
+  },
+  {
+    id: 8,
+    src: "/images/impactx/photo8.jpg",
+    alt: "Certificate handover to student winner",
+    wide: false,
+    heightClass: "h-56 sm:h-64 md:h-72",
+  },
+  {
+    id: 9,
+    src: "/images/impactx/photo9.jpg",
+    alt: "ImpactX organizing team and speakers on stage",
+    wide: true,
+    heightClass: "h-60 sm:h-72 md:h-80",
+  },
+  {
+    id: 10,
+    src: "/images/impactx/photo10.jpg",
+    alt: "Raffle draw session host and winner",
+    wide: false,
+    heightClass: "h-60 sm:h-72 md:h-80",
+  },
+];
 
-  const speakers: Speaker[] = [
-    {
-      id: 1,
-      name: "Yuka La Tulippe",
-      role: "Co-CEO & General Manager of APAC operations at Perituza Software Solutions",
-      image: "/images/speakers/Yuka.jpeg",
-      status: "revealed",
-    },
-    {
-      id: 2,
-      name: "Dr.Kalpani Manathunga",
-      role: "Head of Department of Software Engineering at SLIIT",
-      image: "/images/speakers/Kalpani.png",
-      status: "revealed",
-    },
-    {
-      id: 3,
-      name: "Thilanka Abeywardena",
-      role: "Asia Cloud & AI integrated Marketing Lead - Migration & Modernization at Microsoft",
-      image: "/images/speakers/Thilanka.jpeg",
-      status: "revealed",
-    },
-    {
-      id: 4,
-      name: "Wyomi Ranasinghe",
-      role: "Head of Research & Innovation at Platned",
-      image: "/images/speakers/Wyomi.png",
-      status: "revealed",
-    },
-    {
-      id: 5,
-      name: "Anjalie Gamage",
-      role: "Senior Lecturer at Faculty of Computing at SLIIT",
-      image: "/images/speakers/Anjalie.png",
-      status: "revealed",
-    },
-    {
-      id: 6,
-      name: "Udara Thewarahannadige",
-      role: "Co-Founder, Cheif Operating Officer at STEM Link",
-      image: "/images/speakers/Udara.png",
-      status: "revealed",
-    },
-  ];
+export default function ImpactXPage() {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const handleClose = useCallback(() => {
+    setSelectedIndex(null);
+  }, []);
+
+  const handlePrev = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev !== null ? (prev === 0 ? PHOTOS.length - 1 : prev - 1) : null
+    );
+  }, []);
+
+  const handleNext = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev !== null ? (prev === PHOTOS.length - 1 ? 0 : prev + 1) : null
+    );
+  }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      const now = Date.now();
-      const diff = DEADLINE - now;
+    if (selectedIndex === null) return;
 
-      if (diff <= 0) {
-        setTimeLeft({
-          days: 0,
-          hours: 0,
-          minutes: 0,
-          seconds: 0,
-          expired: true,
-        });
-        clearInterval(timer);
-        return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleClose();
+      } else if (e.key === "ArrowLeft") {
+        handlePrev();
+      } else if (e.key === "ArrowRight") {
+        handleNext();
       }
+    };
 
-      setTimeLeft({
-        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((diff / (1000 * 60)) % 60),
-        seconds: Math.floor((diff / 1000) % 60),
-        expired: false,
-      });
-    }, 1000);
+    window.addEventListener("keydown", handleKeyDown);
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-    return () => clearInterval(timer);
-  }, []);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [selectedIndex, handleClose, handlePrev, handleNext]);
 
   return (
     <main className="bg-[#0d0b14] text-white selection:bg-purple-500 font-sans min-h-screen pt-20 md:pt-32 pb-12 md:pb-24 relative overflow-x-hidden">
@@ -219,6 +265,20 @@ export default function MediumCompetitionPage() {
       </div>
 
       <div className="max-w-[1300px] mx-auto px-6 md:px-8 relative z-10">
+        {/* TOP BAR: BACK LINK */}
+        <div className="mb-6">
+          <Link
+            href="/events"
+            className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 text-sm md:text-base font-medium transition-colors group"
+          >
+            <ArrowLeft
+              size={18}
+              className="transition-transform duration-300 group-hover:-translate-x-1"
+            />
+            <span>Back to Events</span>
+          </Link>
+        </div>
+
         {/* HEADER */}
         <header className="relative">
           <div className="w-16 md:w-24 h-[2px] bg-purple-500 mb-6 md:mb-8" />
@@ -255,7 +315,15 @@ export default function MediumCompetitionPage() {
 
             <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-20">
               {IMPACT_POINTS.map((point, index) => (
-                <li key={point.title} className="group py-7 md:py-9">
+                <li
+                  key={point.title}
+                  className={`group py-7 md:py-9 ${
+                    index === IMPACT_POINTS.length - 1 &&
+                    IMPACT_POINTS.length % 2 === 1
+                      ? "md:col-span-2 md:mx-auto md:w-[calc(50%-1.5rem)] lg:w-[calc(50%-2.5rem)]"
+                      : ""
+                  }`}
+                >
                   <div className="flex items-start gap-5 md:gap-7">
                     <span
                       aria-hidden="true"
@@ -307,7 +375,8 @@ export default function MediumCompetitionPage() {
                 const shadowStyles: Record<string, string> = {
                   golden: "",
                   platinum: "",
-                  default: "group-hover:drop-shadow-[0_0_15px_rgba(168,85,247,0.4)]",
+                  default:
+                    "group-hover:drop-shadow-[0_0_15px_rgba(168,85,247,0.4)]",
                 };
 
                 const tier = sponsor.tier ?? "default";
@@ -388,7 +457,7 @@ export default function MediumCompetitionPage() {
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {speakers.map((speaker, index) => (
+            {SPEAKERS.map((speaker, index) => (
               <div
                 key={speaker.id}
                 className="group relative h-72 rounded-xl border border-white/10 overflow-hidden bg-white/[0.02] transition-all duration-500 hover:border-purple-500/50 hover:bg-purple-500/[0.03]"
@@ -425,9 +494,9 @@ export default function MediumCompetitionPage() {
                       />
                       <p className="text-xs text-white/50">{speaker.role}</p>
                       <div className="mt-6" />
-                      <br/>
-                      <br/>
-                      <br/>
+                      <br />
+                      <br />
+                      <br />
                     </>
                   )}
                 </div>
@@ -457,131 +526,123 @@ export default function MediumCompetitionPage() {
           </div>
         </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-stretch">
-          {/* LEFT COLUMN: INTEL */}
-          <div className="lg:col-span-4 order-2 lg:order-1">
-            <div className="bg-white/[0.03] border border-white/10 p-6 md:p-8 rounded-2xl backdrop-blur-sm h-full flex flex-col">
-              <h2 className="text-[10px] font-mono uppercase tracking-[0.3em] text-purple-400 mb-6 md:mb-8 flex items-center gap-2">
-                <Activity size={14} className="animate-pulse" aria-hidden="true" />{" "}
-                Briefing_Note
-              </h2>
+        {/* 2026 PHOTO GALLERY (Bento Layout) */}
+        <section aria-labelledby="gallery-heading" className="mt-24">
+          <h2
+            id="gallery-heading"
+            className="text-3xl font-black italic uppercase mb-10 flex items-center gap-4"
+          >
+            2026 Gallery
+            <span className="w-full h-[1px] bg-gradient-to-r from-purple-500/50 to-transparent" />
+          </h2>
 
-              <div className="mb-8 md:mb-10 p-4 border-l-2 border-purple-500/30 bg-purple-500/5">
-                <p className="text-xs font-bold text-purple-400 uppercase mb-2">
-                  Why Medium?
-                </p>
-                <p className="text-sm text-white/60 leading-relaxed italic">
-                  Medium is a global stage. This competition isn&apos;t just a
-                  contest; it&apos;s a &quot;Proof of Work&quot; for your career.
-                </p>
-              </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            {PHOTOS.map((photo, index) => {
+              const colSpanClass = photo.full
+                ? "col-span-2 md:col-span-3"
+                : photo.wide
+                ? "col-span-2"
+                : "col-span-1";
 
-              <h2 className="text-[10px] font-mono uppercase tracking-[0.3em] text-purple-400 mb-6 flex items-center gap-2">
-                <ShieldCheck size={14} aria-hidden="true" /> Submission Rules
-              </h2>
-              <div className="space-y-6">
-                {RULES.map((rule, idx) => (
-                  <div key={`rule-${idx}`} className="group">
-                    <p className="text-[9px] font-mono text-white/30 mb-1 font-bold">
-                      PROTOCOL_0{idx + 1}
-                    </p>
-                    <p className="text-xs md:text-sm font-black uppercase italic tracking-wide group-hover:text-purple-400 transition-colors leading-tight">
-                      {rule}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+              return (
+                <button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => setSelectedIndex(index)}
+                  aria-label={`Open photo ${photo.id}: ${photo.alt}`}
+                  className={`group relative text-left w-full overflow-hidden rounded-2xl md:rounded-3xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] focus:outline-none focus:ring-2 focus:ring-purple-500 ${colSpanClass} ${
+                    photo.heightClass || "h-60 sm:h-72 md:h-80"
+                  }`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+
+      {/* FULL-SCREEN LIGHTBOX MODAL */}
+      {selectedIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo Lightbox"
+          onClick={handleClose}
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 backdrop-blur-md p-4 md:p-8 select-none"
+        >
+          {/* Top Counter */}
+          <div className="absolute top-5 left-1/2 -translate-x-1/2 z-[210] font-mono text-xs md:text-sm text-white/80 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10 shadow-lg">
+            {selectedIndex + 1} / {PHOTOS.length}
           </div>
 
-          {/* RIGHT COLUMN: UPLINK */}
-          <div className="lg:col-span-8 order-1 lg:order-2 group relative">
-            <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-blue-600 rounded-[2rem] md:rounded-[3rem] blur opacity-10" />
-            <div className="relative h-full bg-white/[0.02] border border-white/10 p-8 md:p-16 rounded-[2rem] md:rounded-[3rem] overflow-hidden backdrop-blur-md">
-              <div className="flex flex-col h-full justify-between relative z-10">
-                <div>
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="p-3 bg-purple-500/10 rounded-xl text-purple-500">
-                      <Fingerprint
-                        size={28}
-                        className=""
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div>
-                      <h2 className="text-2xl md:text-3xl font-[1000] uppercase italic tracking-tighter">
-                        Transmission Portal
-                      </h2>
-                      <p className="font-mono text-[8px] md:text-[9px] text-purple-400 uppercase tracking-[0.4em]">
-                        Uplink_Status: Stable
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-8 md:mt-12">
-                    <p className="text-3xl md:text-4xl lg:text-5xl font-black uppercase italic leading-[1.1]">
-                      READY TO UPLINK <br />
-                      YOUR <span className="text-purple-500">MANIFESTO?</span>
-                    </p>
-                  </div>
-                </div>
+          {/* Close Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleClose();
+            }}
+            aria-label="Close photo preview"
+            className="absolute top-4 right-4 md:top-6 md:right-6 z-[210] flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-all hover:scale-110 active:scale-95 border border-white/10 focus:outline-none focus:ring-2 focus:ring-purple-500"
+          >
+            <X size={24} />
+          </button>
 
-                <div className="mt-8 md:mt-10 rounded-2xl border border-purple-500/20 bg-white/[0.02] p-5 md:p-6">
-                  <p className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.35em] text-purple-400 mb-4">
-                    Topic Categories
-                  </p>
+          {/* Previous Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handlePrev();
+            }}
+            aria-label="Previous photo"
+            className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 z-[210] flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-all hover:scale-110 active:scale-95 border border-white/10 focus:outline-none focus:ring-2 focus:ring-purple-500 shadow-xl"
+          >
+            <ChevronLeft size={28} />
+          </button>
 
-                  <ul className="space-y-4">
-                    {TOPIC_CATEGORIES.map((item, idx) => (
-                      <li
-                        key={`topic-${idx}`}
-                        className="border-l-2 border-purple-500/40 pl-3"
-                      >
-                        <p className="text-sm md:text-[1rem] font-black italic text-white leading-snug">
-                          {item.title}
-                        </p>
-                        <p className="text-sm md:text-l text-white/65 italic mt-1 leading-relaxed">
-                          {item.description}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          {/* Next Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleNext();
+            }}
+            aria-label="Next photo"
+            className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 z-[210] flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-all hover:scale-110 active:scale-95 border border-white/10 focus:outline-none focus:ring-2 focus:ring-purple-500 shadow-xl"
+          >
+            <ChevronRight size={28} />
+          </button>
 
-                <div className="mt-8 md:mt-10 rounded-2xl border border-purple-500/30 bg-white/[0.02] p-5 md:p-6">
-                  <p className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.35em] text-purple-400 mb-3">
-                    Deadline Countdown
-                  </p>
-
-                  {timeLeft.expired ? (
-                    <p className="text-sm md:text-base font-black italic uppercase text-red-400">
-                      Submission closed
-                    </p>
-                  ) : (
-                    <p className="text-lg md:text-2xl font-black italic uppercase text-white tracking-wide">
-                      {timeLeft.days}d : {timeLeft.hours}h : {timeLeft.minutes}m
-                      : {timeLeft.seconds}s
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-12 md:mt-16">
-                  <a
-                    href="https://forms.gle/QFKJE49p99mVrEnS8"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex w-full group/btn relative items-center justify-between bg-white p-6 md:p-8 text-black transition-all hover:bg-purple-600 hover:text-white rounded-xl md:rounded-2xl"
-                  >
-                    <span className="relative z-10 font-[1000] uppercase italic tracking-[0.1em] md:tracking-[0.2em] text-lg md:text-2xl flex items-center gap-4">
-                      Initiate Submission
-                    </span>
-                    <ChevronRight className="relative z-10 group-hover/btn:translate-x-2 transition-transform" />
-                  </a>
-                </div>
-              </div>
+          {/* Active Image and Caption */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl max-h-[85vh] flex flex-col items-center justify-center px-4"
+          >
+            <div className="relative max-w-full max-h-[75vh]">
+              <Image
+                src={PHOTOS[selectedIndex].src}
+                alt={PHOTOS[selectedIndex].alt}
+                width={1200}
+                height={800}
+                priority
+                className="max-w-full max-h-[75vh] w-auto h-auto object-contain rounded-xl md:rounded-2xl shadow-2xl border border-white/10"
+              />
             </div>
+            <p className="mt-4 text-center text-xs sm:text-sm text-white/70 italic px-4 font-sans max-w-2xl">
+              {PHOTOS[selectedIndex].alt}
+            </p>
           </div>
         </div>
-      </div>
+      )}
 
       <style jsx>{`
         .outlined-text {
