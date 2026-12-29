@@ -5,12 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowLeft,
-  Calendar,
-  Camera,
   ChevronLeft,
   ChevronRight,
   Lock,
-  Trophy,
   X,
 } from "lucide-react";
 
@@ -523,44 +520,13 @@ export default function ImpactXPage() {
 
         {/* 2026 PHOTO GALLERY (Bento Layout) */}
         <section aria-labelledby="gallery-heading" className="mt-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="w-full">
-              <h2
-                id="gallery-heading"
-                className="text-3xl font-black italic uppercase mb-4 flex items-center gap-4"
-              >
-                2026 Gallery
-                <span className="w-full h-[1px] bg-gradient-to-r from-purple-500/50 to-transparent" />
-              </h2>
-
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-white/80">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-purple-500/40 bg-purple-950/40 text-purple-200 font-medium">
-                  <Trophy size={14} className="text-purple-300" />
-                  Hackathons
-                </span>
-
-                <span
-                  className="w-1.5 h-1.5 rounded-full bg-purple-400/80"
-                  aria-hidden="true"
-                />
-
-                <span className="inline-flex items-center gap-1.5 text-white/80">
-                  <Camera size={15} className="text-purple-400" />
-                  {PHOTOS.length} Photos
-                </span>
-
-                <span
-                  className="w-1.5 h-1.5 rounded-full bg-purple-400/80"
-                  aria-hidden="true"
-                />
-
-                <span className="inline-flex items-center gap-1.5 text-white/80">
-                  <Calendar size={15} className="text-purple-400" />
-                  March 2026
-                </span>
-              </div>
-            </div>
-          </div>
+          <h2
+            id="gallery-heading"
+            className="text-3xl font-black italic uppercase mb-10 flex items-center gap-4"
+          >
+            2026 Gallery
+            <span className="w-full h-[1px] bg-gradient-to-r from-purple-500/50 to-transparent" />
+          </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
             {PHOTOS.map((photo, index) => {
