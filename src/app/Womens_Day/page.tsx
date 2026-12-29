@@ -561,12 +561,12 @@ export default function ImpactXPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
             {PHOTOS.map((photo, index) => {
               const colSpanClass = photo.full
-                ? "col-span-1 sm:col-span-2 md:col-span-3"
+                ? "col-span-2 md:col-span-3"
                 : photo.wide
-                ? "col-span-1 sm:col-span-2 md:col-span-2"
+                ? "col-span-2"
                 : "col-span-1";
 
               return (
