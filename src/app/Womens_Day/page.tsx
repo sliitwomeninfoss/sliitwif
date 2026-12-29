@@ -315,7 +315,15 @@ export default function ImpactXPage() {
 
             <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-20">
               {IMPACT_POINTS.map((point, index) => (
-                <li key={point.title} className="group py-7 md:py-9">
+                <li
+                  key={point.title}
+                  className={`group py-7 md:py-9 ${
+                    index === IMPACT_POINTS.length - 1 &&
+                    IMPACT_POINTS.length % 2 === 1
+                      ? "md:col-span-2 md:mx-auto md:w-[calc(50%-1.5rem)] lg:w-[calc(50%-2.5rem)]"
+                      : ""
+                  }`}
+                >
                   <div className="flex items-start gap-5 md:gap-7">
                     <span
                       aria-hidden="true"
