@@ -524,12 +524,13 @@ export default function ImpactXPage() {
         {/* 2026 PHOTO GALLERY (Bento Layout) */}
         <section aria-labelledby="gallery-heading" className="mt-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
+            <div className="w-full">
               <h2
                 id="gallery-heading"
-                className="text-3xl font-black italic uppercase mb-4"
+                className="text-3xl font-black italic uppercase mb-4 flex items-center gap-4"
               >
                 2026 Gallery
+                <span className="w-full h-[1px] bg-gradient-to-r from-purple-500/50 to-transparent" />
               </h2>
 
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-white/80">
